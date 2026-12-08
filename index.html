@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>XPLOTI — SIM Requests</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#14243c;--line:#263b59;--text:#f2f7ff;--muted:#9aacc5;--blue:#278cff;--cyan:#36d9f4;--green:#32d296;--red:#ff667a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#12345a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
+header{height:74px;padding:0 max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080d18eF;position:sticky;top:0;z-index:10}
+.brand{font-weight:950;letter-spacing:2px;font-size:25px}.brand span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;font-weight:600}
+button{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(100deg,var(--blue),#536bff);color:white;font-weight:750;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.ghost{background:#15243a;border:1px solid var(--line)}.danger{background:#542635}.tiny{padding:7px 10px;font-size:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:30px 18px 60px}.hero{padding:38px 28px;border:1px solid #244c76;border-radius:20px;background:linear-gradient(115deg,#10213a,#0c1729 65%,#102b48);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #278cff55;border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 35px #278cff0c,0 0 0 75px #278cff09}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.08;margin:13px 0}.hero p{color:#b5c5da;max-width:590px;line-height:1.6;margin:0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 16px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.country{background:linear-gradient(150deg,#14243b,#0e1828);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:180px}.country-top{display:flex;justify-content:space-between;align-items:center}.flag{font-size:29px}.country h3{margin:13px 0 4px;font-size:18px}.price{font-size:25px;font-weight:850;margin:10px 0 14px}.price small{font-size:12px;color:var(--muted);font-weight:500}.country button{margin-top:auto;width:100%}.unavailable{opacity:.55}.hidden{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:22px}.panel h2{margin:0 0 15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;color:#b9c9dd;font-size:12px;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);background:#091323;color:var(--text);border-radius:9px;padding:12px;font:inherit}textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:1px solid var(--blue);border-color:var(--blue)}.form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.success{padding:12px;background:#10382f;border:1px solid #206a55;color:#8df0c9;border-radius:10px;margin-top:14px}.notice{font-size:12px;color:#d9c58f;background:#2c2718;border:1px solid #61522b;padding:12px;border-radius:10px;line-height:1.5;margin-top:18px}
+.admin-login{max-width:430px;margin:24px auto}.admin-area{margin-top:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.stat{background:#0b1525;border:1px solid var(--line);border-radius:12px;padding:14px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:25px;margin-top:6px}
+.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#173c36;color:#8ce9c7;font-size:11px}.pill.off{background:#482a32;color:#ffabb5}.admin-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:15px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-toggle{font-size:12px}
+footer{text-align:center;color:#71849e;font-size:11px;padding:25px}
+@media(max-width:780px){.catalog{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.hero{padding:28px 20px}.wrap{padding-top:18px}}
+@media(max-width:520px){header{height:66px}.catalog{grid-template-columns:1fr 1fr;gap:9px}.country{padding:13px;min-height:175px}.country h3{font-size:15px}.price{font-size:21px}.country button{padding:10px 7px;font-size:12px}.form-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">XPLOTI<span>.</span><small>SIM REQUEST PLATFORM</small></div>
+ <button class="ghost admin-toggle" onclick="toggleAdmin()">ADMIN LOGIN</button>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="kicker">WELCOME TO XPLOTI</div>
+  <h1>Find your next<br><span style="color:var(--cyan)">SIM number.</span></h1>
+  <p>Zgjidh shtetin, kontrollo çmimin dhe dërgo kërkesën. Ekipi XPLOTI do të të kontaktojë për të konfirmuar disponueshmërinë dhe hapat e mëtejshëm.</p>
+ </section>
+
+ <div class="section-head"><div><h2>Katalogu i shteteve</h2><div class="muted">Çmimet shfaqen para se të dërgosh kërkesën.</div></div><div class="muted" id="countryCount"></div></div>
+ <section class="catalog" id="catalog"></section>
+
+ <section class="panel hidden" id="requestPanel">
+  <h2>Dërgo kërkesën</h2>
+  <div class="muted" id="selectedInfo">Plotëso të dhënat e kontaktit.</div>
+  <form id="requestForm">
+   <div class="form-grid">
+    <div><label>Emri dhe mbiemri *</label><input id="customerName" required maxlength="100" placeholder="Emri yt"></div>
+    <div><label>WhatsApp / Telefon *</label><input id="customerContact" required maxlength="40" placeholder="+39 ..."></div>
+   </div>
+   <div class="form-grid">
+    <div><label>Email (opsional)</label><input id="customerEmail" type="email" maxlength="150" placeholder="email@example.com"></div>
+    <div><label>Shteti i kërkuar</label><input id="customerCountry" readonly></div>
+   </div>
+   <label>Çfarë kërkon? (opsionale)</label><textarea id="customerNotes" rows="3" maxlength="1000" placeholder="Shkruaj detaje shtesë..."></textarea>
+   <div class="form-actions"><button type="submit">DËRGO KËRKESËN</button><button type="button" class="ghost" onclick="closeRequest()">Anulo</button><span class="muted" id="requestPrice"></span></div>
+  </form>
+  <div id="requestSuccess" class="success hidden">Kërkesa u regjistrua në këtë demonstrim. Në versionin online do të dërgohet në panelin tënd.</div>
+ </section>
+
+ <section class="panel hidden" id="adminLogin">
+  <h2>Hyrja e administratorit</h2><p class="muted">Hyrje demonstrimi. Ky kod nuk është siguri për përdorim publik.</p>
+  <label>Fjalëkalimi demo</label><input id="adminPass" type="password" placeholder="Vendos kodin demo">
+  <button onclick="loginAdmin()">Hyr në panel</button><div class="muted" style="margin-top:10px">Kodi demo: <b>XPLOTI2026</b></div><div id="loginError" class="muted" style="color:#ff8795;margin-top:8px"></div>
+ </section>
+
+ <section class="panel hidden admin-area" id="adminArea">
+  <div class="section-head" style="margin-top:0"><div><h2>Admin Dashboard</h2><div class="muted">Menaxho katalogun dhe kërkesat.</div></div><button class="ghost tiny" onclick="logoutAdmin()">Dil</button></div>
+  <div class="stats"><div class="stat"><span>Kërkesa gjithsej</span><b id="totalOrders">0</b></div><div class="stat"><span>Në pritje</span><b id="pendingOrders">0</b></div><div class="stat"><span>Shtete aktive</span><b id="activeCountries">0</b></div></div>
+  <div class="admin-grid">
+   <div class="panel" style="margin:0">
+    <h2 id="countryFormTitle">Shto shtet / ofertë</h2>
+    <form id="countryForm">
+     <input type="hidden" id="editCountryId">
+     <label>Shteti</label><input id="countryName" required placeholder="p.sh. Colombia">
+     <div class="form-grid"><div><label>Flamuri (emoji)</label><input id="countryFlag" placeholder="🇨🇴"></div><div><label>Çmimi (€)</label><input id="countryPrice" type="number" min="0" step=".01" required placeholder="35"></div></div>
+     <label>Përshkrimi i ofertës</label><input id="countryDesc" placeholder="Kërkesë për SIM / numër">
+     <label>Disponueshmëria</label><select id="countryActive"><option value="true">Aktive</option><option value="false">Joaktive</option></select>
+     <div class="form-actions"><button type="submit">Ruaj ofertën</button><button type="button" class="ghost" onclick="clearCountryForm()">Pastro</button></div>
+    </form>
+   </div>
+   <div class="panel" style="margin:0">
+    <h2>Menaxho katalogun</h2><div class="table-scroll"><table><thead><tr><th>Shteti</th><th>Çmimi</th><th>Statusi</th><th>Veprime</th></tr></thead><tbody id="countryRows"></tbody></table></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Kërkesat e klientëve</h2><div class="table-scroll"><table><thead><tr><th>Data</th><th>Klienti</th><th>Kontakt</th><th>Shteti</th><th>Çmimi</th><th>Statusi</th><th>Ndrysho</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+  </div>
+  <div class="notice">Kujdes: Ky version ruan të dhënat vetëm në shfletuesin/pajisjen ku hapet. Hyrja demo nuk është autentikim i sigurt. Mos e publiko këtë version me të dhëna reale klientësh. Për përdorim real duhet backend, databazë online, autentikim i sigurt dhe konfigurim i njoftimeve Telegram në server.</div>
+ </section>
+ <div class="notice">XPLOTI ndërmjetëson kërkesën. Çmimi i shfaqur është çmim i publikuar nga administratori; disponueshmëria dhe kushtet përfundimtare konfirmohen para dorëzimit. Numrat SIM duhet të sigurohen dhe regjistrohen në përputhje me ligjin dhe rregullat e operatorit.</div>
+</main>
+<footer>XPLOTI © 2026 · SIM Request Platform</footer>
+<script>
+const STORE='xploti_request_platform_v1';
+const initial={
+ countries:[
+  {id:1,name:'Colombia',flag:'🇨🇴',price:35,desc:'Kërkesë për numër SIM',active:true},
+  {id:2,name:'Italia',flag:'🇮🇹',price:25,desc:'Kërkesë për numër SIM',active:true},
+  {id:3,name:'Shqipëria',flag:'🇦🇱',price:20,desc:'Kërkesë për numër SIM',active:true},
+  {id:4,name:'United States',flag:'🇺🇸',price:40,desc:'Kërkesë për numër SIM',active:true},
+  {id:5,name:'United Kingdom',flag:'🇬🇧',price:38,desc:'Kërkesë për numër SIM',active:true},
+  {id:6,name:'Germany',flag:'🇩🇪',price:30,desc:'Kërkesë për numër SIM',active:true}
+ ],orders:[]
+};
+let data;try{data=JSON.parse(localStorage.getItem(STORE))||initial}catch(e){data=initial}
+let admin=false,selected=null;
+function save(){localStorage.setItem(STORE,JSON.stringify(data));render()}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const active=data.countries.filter(c=>c.active);
+ document.getElementById('countryCount').textContent=active.length+' shtete aktive';
+ document.getElementById('catalog').innerHTML=active.map(c=>`<article class="country"><div class="country-top"><span class="flag">${safe(c.flag||'🌐')}</span><span class="pill">AVAILABLE ON REQUEST</span></div><h3>${safe(c.name)}</h3><div class="muted">${safe(c.desc||'SIM number request')}</div><div class="price">€${Number(c.price).toFixed(2)} <small>/ çmimi i publikuar</small></div><button onclick="openRequest(${c.id})">KËRKO NUMËR</button></article>`).join('')||'<div class="muted">Nuk ka oferta aktive për momentin.</div>';
+ document.getElementById('countryRows').innerHTML=data.countries.map(c=>`<tr><td>${safe(c.flag)} ${safe(c.name)}</td><td>€${Number(c.price).toFixed(2)}</td><td><span class="pill ${c.active?'':'off'}">${c.active?'Aktive':'Joaktive'}</span></td><td><div class="row-actions"><button class="tiny ghost" onclick="editCountry(${c.id})">Ndrysho</button><button class="tiny danger" onclick="removeCountry(${c.id})">Fshi</button></div></td></tr>`).join('');
+ document.getElementById('orderRows').innerHTML=data.orders.map(o=>`<tr><td>${new Date(o.date).toLocaleString('sq-AL')}</td><td>${safe(o.name)}</td><td>${safe(o.contact)}<br>${safe(o.email)}</td><td>${safe(o.country)}</td><td>€${Number(o.price).toFixed(2)}</td><td>${safe(o.status)}</td><td><select onchange="changeOrderStatus(${o.id},this.value)"><option ${o.status==='Në pritje'?'selected':''}>Në pritje</option><option ${o.status==='Kontaktuar'?'selected':''}>Kontaktuar</option><option ${o.status==='Në proces'?'selected':''}>Në proces</option><option ${o.status==='Përfunduar'?'selected':''}>Përfunduar</option><option ${o.status==='Anuluar'?'selected':''}>Anuluar</option></select></td></tr>`).join('')||'<tr><td colspan="7">Nuk ka ende kërkesa.</td></tr>';
+ document.getElementById('totalOrders').textContent=data.orders.length;
+ document.getElementById('pendingOrders').textContent=data.orders.filter(o=>o.status==='Në pritje').length;
+ document.getElementById('activeCountries').textContent=active.length;
+}
+function openRequest(id){selected=data.countries.find(c=>c.id===id);if(!selected)return;document.getElementById('requestPanel').classList.remove('hidden');document.getElementById('selectedInfo').textContent=selected.flag+' '+selected.name+' — €'+Number(selected.price).toFixed(2);document.getElementById('customerCountry').value=selected.name;document.getElementById('requestPrice').textContent='Çmimi: €'+Number(selected.price).toFixed(2);document.getElementById('requestSuccess').classList.add('hidden');document.getElementById('requestPanel').scrollIntoView({behavior:'smooth'});}
+function closeRequest(){document.getElementById('requestPanel').classList.add('hidden');selected=null}
+document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();if(!selected)return;data.orders.unshift({id:Date.now(),date:new Date().toISOString(),name:document.getElementById('customerName').value.trim(),contact:document.getElementById('customerContact').value.trim(),email:document.getElementById('customerEmail').value.trim(),country:selected.name,price:Number(selected.price),notes:document.getElementById('customerNotes').value.trim(),status:'Në pritje'});save();e.target.reset();document.getElementById('requestSuccess').classList.remove('hidden');});
+function toggleAdmin(){if(admin){document.getElementById('adminArea').classList.toggle('hidden');return}document.getElementById('adminLogin').classList.toggle('hidden');document.getElementById('adminLogin').scrollIntoView({behavior:'smooth'});}
+function loginAdmin(){if(document.getElementById('adminPass').value==='XPLOTI2026'){admin=true;document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminArea').classList.remove('hidden');render();document.getElementById('adminArea').scrollIntoView({behavior:'smooth'});}else document.getElementById('loginError').textContent='Kodi nuk është i saktë.'}
+function logoutAdmin(){admin=false;document.getElementById('adminArea').classList.add('hidden');document.getElementById('adminPass').value=''}
+document.getElementById('countryForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('editCountryId').value;const c={id:id?Number(id):Date.now(),name:document.getElementById('countryName').value.trim(),flag:document.getElementById('countryFlag').value.trim()||'🌐',price:Number(document.getElementById('countryPrice').value),desc:document.getElementById('countryDesc').value.trim(),active:document.getElementById('countryActive').value==='true'};if(id){data.countries=data.countries.map(x=>x.id===c.id?c:x)}else data.countries.push(c);clearCountryForm();save()});
+function editCountry(id){const c=data.countries.find(x=>x.id===id);if(!c)return;document.getElementById('editCountryId').value=c.id;document.getElementById('countryName').value=c.name;document.getElementById('countryFlag').value=c.flag;document.getElementById('countryPrice').value=c.price;document.getElementById('countryDesc').value=c.desc;document.getElementById('countryActive').value=String(c.active);document.getElementById('countryFormTitle').textContent='Ndrysho ofertën';document.getElementById('countryForm').scrollIntoView({behavior:'smooth'})}
+function clearCountryForm(){document.getElementById('countryForm').reset();document.getElementById('editCountryId').value='';document.getElementById('countryFormTitle').textContent='Shto shtet / ofertë'}
+function removeCountry(id){if(confirm('Ta fshijmë këtë shtet nga katalogu?')){data.countries=data.countries.filter(c=>c.id!==id);save()}}
+function changeOrderStatus(id,status){const o=data.orders.find(x=>x.id===id);if(o)o.status=status;save()}
+render();
+</script>
+</body></html>
