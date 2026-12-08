@@ -59,8 +59,10 @@ footer{text-align:center;color:#71849e;font-size:11px;padding:25px}
 
  <section class="panel hidden" id="adminLogin">
   <h2>Hyrja e administratorit</h2>
-  <label for="adminPass">Fjalëkalimi</label><input id="adminPass" type="password" placeholder="Vendos fjalëkalimin">
-  <button onclick="loginAdmin()">Hyr në panel</button><div id="loginError" class="muted" style="color:#ff8795;margin-top:8px"></div>
+  <form onsubmit="event.preventDefault();loginAdmin()">
+  <label for="adminPass">Fjalëkalimi</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Vendos fjalëkalimin">
+  <button type="submit">Hyr në panel</button>
+  </form><div id="loginError" class="muted" role="alert" style="color:#ff8795;margin-top:8px"></div>
  </section>
 
  <section class="panel hidden admin-area" id="adminArea">
@@ -83,7 +85,7 @@ footer{text-align:center;color:#71849e;font-size:11px;padding:25px}
    </div>
   </div>
   <div class="panel">
-   <h2>Kërkesat e klientëve</h2><div class="table-scroll"><table><thead><tr><th>Data</th><th>Klienti</th><th>Kontakt</th><th>Shteti</th><th>Çmimi</th><th>Statusi</th><th>Ndrysho</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+   <h2>Kërkesat e klientëve</h2><div class="table-scroll"><table><thead><tr><th>Data</th><th>Klienti</th><th>Kontakt</th><th>Shteti</th><th>Çmimi</th><th>Shënime</th><th>Statusi</th><th>Ndrysho</th></tr></thead><tbody id="orderRows"></tbody></table></div>
   </div>
   <div class="notice">Kujdes: Ky version ruan të dhënat vetëm në shfletuesin/pajisjen ku hapet. Hyrja demo nuk është autentikim i sigurt. Mos e publiko këtë version me të dhëna reale klientësh. Për përdorim real duhet backend, databazë online, autentikim i sigurt dhe konfigurim i njoftimeve Telegram në server.</div>
  </section>
@@ -111,14 +113,14 @@ function render(){
  document.getElementById('countryCount').textContent=active.length+' shtete aktive';
  document.getElementById('catalog').innerHTML=active.map(c=>`<article class="country"><div class="country-top"><span class="flag">${safe(c.flag||'🌐')}</span><span class="pill">AVAILABLE ON REQUEST</span></div><h3>${safe(c.name)}</h3><div class="muted">${safe(c.desc||'SIM number request')}</div><div class="price">€${Number(c.price).toFixed(2)} <small>/ çmimi i publikuar</small></div><button onclick="openRequest(${c.id})">KËRKO NUMËR</button></article>`).join('')||'<div class="muted">Nuk ka oferta aktive për momentin.</div>';
  document.getElementById('countryRows').innerHTML=data.countries.map(c=>`<tr><td>${safe(c.flag)} ${safe(c.name)}</td><td>€${Number(c.price).toFixed(2)}</td><td><span class="pill ${c.active?'':'off'}">${c.active?'Aktive':'Joaktive'}</span></td><td><div class="row-actions"><button class="tiny ghost" onclick="editCountry(${c.id})">Ndrysho</button><button class="tiny danger" onclick="removeCountry(${c.id})">Fshi</button></div></td></tr>`).join('');
- document.getElementById('orderRows').innerHTML=data.orders.map(o=>`<tr><td>${new Date(o.date).toLocaleString('sq-AL')}</td><td>${safe(o.name)}</td><td>${safe(o.contact)}<br>${safe(o.email)}</td><td>${safe(o.country)}</td><td>€${Number(o.price).toFixed(2)}</td><td>${safe(o.status)}</td><td><select onchange="changeOrderStatus(${o.id},this.value)"><option ${o.status==='Në pritje'?'selected':''}>Në pritje</option><option ${o.status==='Kontaktuar'?'selected':''}>Kontaktuar</option><option ${o.status==='Në proces'?'selected':''}>Në proces</option><option ${o.status==='Përfunduar'?'selected':''}>Përfunduar</option><option ${o.status==='Anuluar'?'selected':''}>Anuluar</option></select></td></tr>`).join('')||'<tr><td colspan="7">Nuk ka ende kërkesa.</td></tr>';
+ document.getElementById('orderRows').innerHTML=data.orders.map(o=>`<tr><td>${new Date(o.date).toLocaleString('sq-AL')}</td><td>${safe(o.name)}</td><td>${safe(o.contact)}<br>${safe(o.email)}</td><td>${safe(o.country)}</td><td>€${Number(o.price).toFixed(2)}</td><td>${o.notes?safe(o.notes):'—'}</td><td>${safe(o.status)}</td><td><select onchange="changeOrderStatus(${o.id},this.value)"><option ${o.status==='Në pritje'?'selected':''}>Në pritje</option><option ${o.status==='Kontaktuar'?'selected':''}>Kontaktuar</option><option ${o.status==='Në proces'?'selected':''}>Në proces</option><option ${o.status==='Përfunduar'?'selected':''}>Përfunduar</option><option ${o.status==='Anuluar'?'selected':''}>Anuluar</option></select></td></tr>`).join('')||'<tr><td colspan="8">Nuk ka ende kërkesa.</td></tr>';
  document.getElementById('totalOrders').textContent=data.orders.length;
  document.getElementById('pendingOrders').textContent=data.orders.filter(o=>o.status==='Në pritje').length;
  document.getElementById('activeCountries').textContent=active.length;
 }
 function openRequest(id){selected=data.countries.find(c=>c.id===id);if(!selected)return;document.getElementById('requestPanel').classList.remove('hidden');document.getElementById('selectedInfo').textContent=selected.flag+' '+selected.name+' — €'+Number(selected.price).toFixed(2);document.getElementById('customerCountry').value=selected.name;document.getElementById('requestPrice').textContent='Çmimi: €'+Number(selected.price).toFixed(2);document.getElementById('requestSuccess').classList.add('hidden');document.getElementById('requestPanel').scrollIntoView({behavior:'smooth'});}
 function closeRequest(){document.getElementById('requestPanel').classList.add('hidden');selected=null}
-document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();if(!selected)return;data.orders.unshift({id:Date.now(),date:new Date().toISOString(),name:document.getElementById('customerName').value.trim(),contact:document.getElementById('customerContact').value.trim(),email:document.getElementById('customerEmail').value.trim(),country:selected.name,price:Number(selected.price),notes:document.getElementById('customerNotes').value.trim(),status:'Në pritje'});save();e.target.reset();document.getElementById('requestSuccess').classList.remove('hidden');});
+document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();if(!selected)return;data.orders.unshift({id:Date.now(),date:new Date().toISOString(),name:document.getElementById('customerName').value.trim(),contact:document.getElementById('customerContact').value.trim(),email:document.getElementById('customerEmail').value.trim(),country:selected.name,price:Number(selected.price),notes:document.getElementById('customerNotes').value.trim(),status:'Në pritje'});save();e.target.reset();document.getElementById('customerCountry').value=selected.name;document.getElementById('requestSuccess').classList.remove('hidden');});
 function toggleAdmin(){if(admin){document.getElementById('adminArea').classList.toggle('hidden');return}document.getElementById('adminLogin').classList.toggle('hidden');document.getElementById('adminLogin').scrollIntoView({behavior:'smooth'});}
 const ADMIN_HASH='fca08ee2827b89f64d4732514b253230f26fd147a408138d95ee21c9a6c74c1d';
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
